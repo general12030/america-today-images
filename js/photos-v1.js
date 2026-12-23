@@ -14,9 +14,11 @@ var im=document.createElement('img');im.loading='lazy';im.decoding='async';im.wi
 im.src='https://images.unsplash.com/photo-'+P[id][0]+'?w=960&h=540&fit=crop&q=75&fm=jpg';
 var c=document.createElement('figcaption');c.textContent=P[id][1]+' (stock photo / Unsplash)';
 f.appendChild(im);f.appendChild(c);
-var n=hs.length,h=n?hs[Math.min(n-1,Math.floor(i*n/L.length))]:null;
-if(h&&!(i>0&&n<2)){h.parentNode.insertBefore(f,h);}
-else{var ps=b.querySelectorAll('p');var t=ps[Math.max(1,ps.length-2)];if(t)t.parentNode.insertBefore(f,t);}
+var n=hs.length;
+if(n<2&&i>0)return;
+var h=n?hs[Math.min(n-1,Math.floor(i*n/L.length))]:null;
+if(h){h.parentNode.insertBefore(f,h);}
+else{var ps=b.querySelectorAll(':scope > p');var t=ps[Math.max(1,ps.length-2)];if(t)t.parentNode.insertBefore(f,t.nextSibling);}
 });
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',run);}else{run();}
